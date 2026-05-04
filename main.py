@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 import models
 from database import engine
+from routers.links import router as links_router
 from routers.posts import router as posts_router
 
 models.Base.metadata.create_all(bind=engine)
@@ -25,6 +26,7 @@ app.add_middleware(
 )
 
 app.include_router(posts_router)
+app.include_router(links_router)
 
 @app.get("/")
 def main():
